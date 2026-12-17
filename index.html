@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18 грудня — Міжнародний день мігранта</title>
+    <!-- Використання Tailwind CSS для адаптивного та сучасного дизайну -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Налаштування шрифту та плавної прокрутки */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        /* Палітра в стилі ООН */
+        :root {
+            --un-blue: #009EDB;
+            --un-blue-dark: #0077A8;
+            --un-blue-light: #E6F5FB;
+            --accent-gold: #D4A359;
+            --accent-gold-light: #FBF6EC;
+        }
+
+        /* Стилізація повзунка швидкості */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            background: #cbd5e1;
+            border-radius: 9999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--un-blue);
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Анімація появи сповіщення (toast) */
+        .toast {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .toast-hidden {
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+        }
+        .toast-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Легка анімація птахів у SVG */
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .svg-float {
+            animation: floatGentle 4s ease-in-out infinite;
+        }
+        .svg-float-delayed {
+            animation: floatGentle 5s ease-in-out 1.2s infinite;
+        }
+
+        /* Адаптивне полотно */
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-[#009EDB]/20 selection:text-[#005a82]">
+
+    <!-- Верхня навігація -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#top" class="flex items-center gap-2.5 font-bold text-slate-900 hover:text-[#009EDB] transition">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#E6F5FB] text-[#009EDB]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                </span>
+                <span class="text-sm sm:text-base tracking-tight">18 грудня • День мігранта</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                <a href="#facts" class="hover:text-[#009EDB] transition">Факти</a>
+                <a href="#animation" class="hover:text-[#009EDB] transition">Анімація</a>
+                <a href="#media" class="hover:text-[#009EDB] transition">Медіафайл</a>
+                <a href="#report" class="hover:text-[#009EDB] transition">Що подати</a>
+            </nav>
+            <a href="#animation" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-full bg-[#009EDB] text-white hover:bg-[#0077A8] shadow-sm transition">
+                До анімації
+            </a>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- 1. Hero-секція -->
+        <section class="relative overflow-hidden bg-gradient-to-br from-[#0077A8] via-[#009EDB] to-[#38bdf8] text-white">
+            <!-- Декоративні кола на фоні -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/10 blur-3xl"></div>
+            <div class="absolute -bottom-32 -left-24 w-80 h-80 rounded-full bg-[#D4A359]/25 blur-3xl"></div>
+
+            <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-xs sm:text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-[#F5D293]"></span>
+                    Календар міжнародних днів ООН • Матеріал Е1 (§ 5.4–5.6)
+                </div>
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight max-w-4xl mx-auto">
+                    18 грудня — Міжнародний день мігранта
+                </h1>
+                <p class="mt-6 text-base sm:text-xl text-sky-50 max-w-3xl mx-auto leading-relaxed font-light">
+                    День, присвячений повазі до прав людини, підтримці безпечної, впорядкованої та гідної міграції, 
+                    а також визнанню внеску мільйонів людей у культурне різноманіття та розвиток суспільства.
+                </p>
+                <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#animation" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white text-[#0077A8] font-semibold shadow-lg hover:bg-sky-50 transition">
+                        Запустити анімацію
+                    </a>
+                    <a href="#media" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#D4A359] text-white font-semibold shadow-lg hover:bg-[#c08f46] transition">
+                        Завантажити SVG-файл
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Блок з інформацією (Цікаві факти) -->
+        <section id="facts" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#D4A359]">Історична довідка</span>
+                <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900">Чому цей день важливий?</h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base">Ключові дати та факти про Міжнародний день мігранта за календарем ООН.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Картка 1 -->
+                <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#009EDB] flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                    </div>
+                    <div class="text-xs font-semibold text-[#009EDB] uppercase tracking-wider mb-1">4 грудня 2000 року</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Рішення Генасамблеї ООН</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Генеральна Асамблея ООН офіційно проголосила 18 грудня Міжнародним днем мігранта (резолюція A/RES/55/93), зважаючи на зростання кількості мігрантів у світі.
+                    </p>
+                </div>
+
+                <!-- Картка 2 -->
+                <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-[#FBF6EC] text-[#D4A359] flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <div class="text-xs font-semibold text-[#D4A359] uppercase tracking-wider mb-1">18 грудня 1990 року</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Міжнародна конвенція</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Саме в цей день у 1990 році було прийнято Міжнародну конвенцію про захист прав усіх трудящих-мігрантів та членів їхніх сімей.
+                    </p>
+                </div>
+
+                <!-- Картка 3 -->
+                <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-[#E6F5FB] text-[#009EDB] flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <div class="text-xs font-semibold text-[#009EDB] uppercase tracking-wider mb-1">Культурне різноманіття</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Гідність та права кожної людини</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Кожна людина має право на безпеку, освіту та повагу незалежно від країни походження. Мігранти збагачують науку, культуру та економіку країн світу.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Інтерактивна анімація руху фігури (головна вимога практичного завдання) -->
+        <section id="animation" class="bg-white border-y border-slate-200/80 py-16 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#009EDB]">Практичне завдання • HTML5 Canvas</span>
+                    <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900">Анімація руху фігури: Шлях до нового дому</h2>
+                    <p class="mt-3 text-slate-600 text-sm sm:text-base">
+                        Стилізований паперовий кораблик рухається за криволінійною траєкторією (крива Безьє) через море між символічними містами, залишаючи м’який слід.
+                    </p>
+                </div>
+
+                <!-- Контейнер для Canvas -->
+                <div class="bg-slate-900 rounded-2xl p-2 sm:p-4 shadow-xl border border-slate-800 max-w-4xl mx-auto">
+                    <div class="relative rounded-xl overflow-hidden bg-gradient-to-b from-[#0b2545] to-[#134074]">
+                        <canvas id="migrationCanvas" width="900" height="440" aria-label="Анімація руху паперового кораблика по маршруту міграції"></canvas>
+                        
+                        <!-- Індикатор прогресу поверх полотна -->
+                        <div class="absolute top-3 right-3 bg-slate-900/60 backdrop-blur-sm text-white text-xs px-3 py-1.5 rounded-full border border-white/15 font-mono">
+                            Прогрес: <span id="progressText">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Панель керування анімацією -->
+                    <div class="mt-4 bg-slate-800/90 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-white">
+                        <div class="flex items-center gap-3 w-full sm:w-auto justify-center sm:justify-start">
+                            <button id="toggleBtn" class="flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#009EDB] hover:bg-[#0077A8] font-semibold text-sm transition shadow-sm">
+                                <svg id="toggleIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                                </svg>
+                                <span id="toggleLabel">Пауза</span>
+                            </button>
+                            <button id="resetBtn" class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-700 hover:bg-slate-600 font-medium text-sm transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                    <path d="M3 3v5h5"/>
+                                </svg>
+                                Скинути
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
+                            <label for="speedSlider" class="text-xs sm:text-sm text-slate-300 font-medium whitespace-nowrap">
+                                Швидкість: <span id="speedValue" class="text-[#F5D293] font-mono">1.0x</span>
+                            </label>
+                            <input type="range" id="speedSlider" min="0.2" max="3.0" step="0.1" value="1.0" class="w-36 sm:w-44">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Блок із власним зображенням (SVG) та зазначенням походження -->
+        <section id="media" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Опис та кнопка завантаження -->
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#D4A359]">Мультимедійний файл</span>
+                    <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900">Оригінальна векторна ілюстрація (SVG)</h2>
+                    <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Символічна композиція зображує глобус, маршрути єдності між континентами, голубів миру та силуети людей, які йдуть назустріч світлому майбутньому.
+                    </p>
+
+                    <!-- Чітке зазначення походження -->
+                    <div class="mt-6 p-4 rounded-xl bg-[#FBF6EC] border border-[#D4A359]/40 text-sm text-slate-700 leading-relaxed">
+                        <div class="flex items-center gap-2 font-semibold text-[#9c7232] mb-1">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="16" x2="12" y2="12"/>
+                                <line x1="12" y1="8" x2="12.01" y2="8"/>
+                            </svg>
+                            Походження медіафайлу:
+                        </div>
+                        власне векторне зображення (SVG), створене програмно спеціально для цього проєкту (вільне для навчального використання, ліцензія CC0 / авторська розробка).
+                    </div>
+
+                    <div class="mt-7 flex flex-wrap gap-3">
+                        <button id="downloadSvgBtn" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-[#009EDB] hover:bg-[#0077A8] text-white font-semibold text-sm shadow-md transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Завантажити migration_illustration.svg
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Вбудоване векторне зображення SVG -->
+                <div class="lg:col-span-7 order-1 lg:order-2">
+                    <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-lg border border-slate-200/80">
+                        <svg id="migrationSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" class="w-full h-auto rounded-2xl">
+                            <defs>
+                                <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#E6F5FB"/>
+                                    <stop offset="65%" stop-color="#F8FAFC"/>
+                                    <stop offset="100%" stop-color="#FBF6EC"/>
+                                </linearGradient>
+                                <linearGradient id="globeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#38BDF8"/>
+                                    <stop offset="55%" stop-color="#009EDB"/>
+                                    <stop offset="100%" stop-color="#006A96"/>
+                                </linearGradient>
+                                <linearGradient id="goldArc" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#D4A359" stop-opacity="0.2"/>
+                                    <stop offset="50%" stop-color="#D4A359" stop-opacity="1"/>
+                                    <stop offset="100%" stop-color="#E8B968" stop-opacity="0.9"/>
+                                </linearGradient>
+                                <clipPath id="globeClip">
+                                    <circle cx="400" cy="260" r="165"/>
+                                </clipPath>
+                            </defs>
+
+                            <!-- Фон -->
+                            <rect width="800" height="500" fill="url(#skyGrad)"/>
+
+                            <!-- Декоративні промені сонця / надії -->
+                            <circle cx="400" cy="260" r="215" fill="none" stroke="#009EDB" stroke-width="1" stroke-dasharray="6 8" opacity="0.25"/>
+                            <circle cx="400" cy="260" r="245" fill="none" stroke="#D4A359" stroke-width="1" opacity="0.2"/>
+
+                            <!-- Глобус -->
+                            <circle cx="400" cy="260" r="165" fill="url(#globeGrad)"/>
+
+                            <!-- Паралелі та меридіани + стилізовані континенти -->
+                            <g clip-path="url(#globeClip)">
+                                <!-- Меридіани -->
+                                <ellipse cx="400" cy="260" rx="85" ry="165" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.25"/>
+                                <ellipse cx="400" cy="260" rx="140" ry="165" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.18"/>
+                                <!-- Паралелі -->
+                                <line x1="235" y1="205" x2="565" y2="205" stroke="#FFFFFF" stroke-width="1.2" opacity="0.22"/>
+                                <line x1="235" y1="260" x2="565" y2="260" stroke="#FFFFFF" stroke-width="1.2" opacity="0.25"/>
+                                <line x1="235" y1="315" x2="565" y2="315" stroke="#FFFFFF" stroke-width="1.2" opacity="0.22"/>
+
+                                <!-- Стилізовані материки (бірюзово-білі форми) -->
+                                <path d="M270,190 Q310,160 350,185 Q380,210 340,245 Q315,270 330,320 Q290,310 275,260 Q250,230 270,190 Z" fill="#FFFFFF" opacity="0.28"/>
+                                <path d="M430,155 Q485,145 520,185 Q545,220 500,245 Q470,260 490,305 Q450,315 435,275 Q410,235 430,155 Z" fill="#FFFFFF" opacity="0.28"/>
+                                <path d="M365,330 Q400,320 435,345 Q425,385 385,380 Q355,370 365,330 Z" fill="#FFFFFF" opacity="0.24"/>
+                            </g>
+
+                            <!-- Золоті маршрути міграції та єдності -->
+                            <path d="M295,245 Q400,115 505,215" fill="none" stroke="url(#goldArc)" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 8"/>
+                            <path d="M325,310 Q415,230 505,215" fill="none" stroke="#FBF6EC" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+
+                            <!-- Точки міст -->
+                            <circle cx="295" cy="245" r="7" fill="#D4A359" stroke="#FFFFFF" stroke-width="2.5"/>
+                            <circle cx="325" cy="310" r="5" fill="#FBF6EC" stroke="#0077A8" stroke-width="2"/>
+                            <circle cx="505" cy="215" r="8" fill="#F5D293" stroke="#FFFFFF" stroke-width="2.5"/>
+
+                            <!-- Оливкова гілка миру зліва (символ ООН) -->
+                            <path d="M210,365 Q175,270 220,165" fill="none" stroke="#D4A359" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+                            <path d="M200,325 Q180,310 185,295 Q205,305 200,325 Z" fill="#D4A359" opacity="0.65"/>
+                            <path d="M192,285 Q172,270 178,255 Q198,265 192,285 Z" fill="#D4A359" opacity="0.65"/>
+                            <path d="M196,245 Q178,228 186,214 Q204,225 196,245 Z" fill="#D4A359" opacity="0.65"/>
+
+                            <!-- Оливкова гілка миру справа (символ ООН) -->
+                            <path d="M590,365 Q625,270 580,165" fill="none" stroke="#D4A359" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+                            <path d="M600,325 Q620,310 615,295 Q595,305 600,325 Z" fill="#D4A359" opacity="0.65"/>
+                            <path d="M608,285 Q628,270 622,255 Q602,265 608,285 Z" fill="#D4A359" opacity="0.65"/>
+                            <path d="M604,245 Q622,228 614,214 Q596,225 604,245 Z" fill="#D4A359" opacity="0.65"/>
+
+                            <!-- Силуети голубів / птахів у польоті -->
+                            <g class="svg-float" fill="#FFFFFF" stroke="#0077A8" stroke-width="1">
+                                <path d="M350,120 Q368,95 390,112 Q374,116 365,126 Q358,118 350,120 Z"/>
+                                <path d="M390,112 Q408,92 422,106 Q405,115 390,112 Z"/>
+                            </g>
+                            <g class="svg-float-delayed" fill="#FFFFFF" stroke="#D4A359" stroke-width="1">
+                                <path d="M525,130 Q540,112 558,124 Q544,128 536,136 Q530,130 525,130 Z"/>
+                                <path d="M558,124 Q572,108 584,118 Q570,126 558,124 Z"/>
+                            </g>
+
+                            <!-- Хвилі внизу та силуети людей -->
+                            <path d="M0,435 Q200,395 400,435 T800,435 L800,500 L0,500 Z" fill="#0077A8" opacity="0.15"/>
+                            <path d="M0,455 Q200,420 400,455 T800,455 L800,500 L0,500 Z" fill="#009EDB" opacity="0.22"/>
+
+                            <!-- Стилізовані силуети людей, які йдуть разом -->
+                            <g fill="#0F3554">
+                                <!-- Доросла людина 1 -->
+                                <circle cx="355" cy="395" r="10"/>
+                                <path d="M342,410 Q355,405 368,410 L372,448 L360,448 L357,428 L352,428 L349,448 L338,448 Z"/>
+                                <!-- Дитина -->
+                                <circle cx="385" cy="408" r="7.5"/>
+                                <path d="M376,419 Q385,416 394,419 L397,448 L389,448 L387,433 L383,433 L381,448 L373,448 Z"/>
+                                <!-- Доросла людина 2 -->
+                                <circle cx="420" cy="392" r="10.5"/>
+                                <path d="M406,408 Q420,403 434,408 L439,448 L427,448 L423,427 L417,427 L413,448 L401,448 Z"/>
+                            </g>
+
+                            <!-- Акуратний підпис внизу ілюстрації -->
+                            <text x="400" y="482" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#0F3554" letter-spacing="1.2">
+                                ЄДНІСТЬ • ГІДНІСТЬ • БЕЗПЕЧНА МІГРАЦІЯ
+                            </text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Секція «Що подати (для звіту)» -->
+        <section id="report" class="bg-slate-100 border-t border-slate-200/80 py-16 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#009EDB]">Чек-лист практичного завдання</span>
+                    <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900">Що подати для звіту</h2>
+                    <p class="mt-3 text-slate-600 text-sm sm:text-base">Усі три обов’язкові компоненти завдання реалізовано та готово до здачі.</p>
+                </div>
+
+                <!-- Картки чек-листа -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <!-- 1. Код -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">✓ Виконано</span>
+                                <span class="text-xs font-mono text-slate-400">01</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-2">Код</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Повний автономний HTML-файл із розміткою, стилями та JavaScript-кодом анімації руху фігури по кривій Безьє.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 2. Медіафайл -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">✓ Виконано</span>
+                                <span class="text-xs font-mono text-slate-400">02</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-2">Медіафайл</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Оригінальний векторний файл <code class="text-[#0077A8] font-mono text-xs bg-[#E6F5FB] px-1.5 py-0.5 rounded">migration_illustration.svg</code> із зазначенням походження та ліцензії.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 3. Демонстрація -->
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">✓ Виконано</span>
+                                <span class="text-xs font-mono text-slate-400">03</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-2">Демонстрація</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Інтерактивна сторінка з кнопками керування («Старт / Пауза», «Скинути», швидкість), готова до показу в браузері.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блок із прикладом коду анімації та кнопкою копіювання -->
+                <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-lg border border-slate-800">
+                    <div class="px-5 py-3.5 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between">
+                        <span class="text-xs sm:text-sm font-mono text-slate-300">Фрагмент коду анімації (JavaScript Canvas)</span>
+                        <button id="copyCodeBtn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#009EDB] hover:bg-[#0077A8] text-white text-xs font-semibold transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                            </svg>
+                            Копіювати код
+                        </button>
+                    </div>
+                    <pre class="p-5 text-xs sm:text-sm font-mono text-sky-100 overflow-x-auto leading-relaxed"><code id="animationCodeSnippet">// Обчислення точки на кубічній кривій Безьє для руху фігури
+function getBezierPoint(t, p0, p1, p2, p3) {
+    const u = 1 - t;
+    const x = u*u*u * p0.x + 3*u*u*t * p1.x + 3*u*t*t * p2.x + t*t*t * p3.x;
+    const y = u*u*u * p0.y + 3*u*u*t * p1.y + 3*u*t*t * p2.y + t*t*t * p3.y;
+    return { x, y };
+}
+
+// Основний цикл анімації (requestAnimationFrame)
+function animate() {
+    if (isPlaying) {
+        progress += 0.0025 * speed;
+        if (progress > 1) {
+            progress = 0;
+            trail = [];
+        }
+    }
+    const pos = getBezierPoint(progress, startCity, ctrl1, ctrl2, endCity);
+    drawScene(pos);
+    requestAnimationFrame(animate);
+}</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. Футер -->
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs sm:text-sm">
+            <p class="font-medium text-slate-200">
+                Практичне завдання • Мультимедійні дані (§ 5.4–5.6) • 18 грудня — Міжнародний день мігранта
+            </p>
+            <p class="mt-2 text-slate-500">
+                Створено автономно в одному HTML-файлі без зовнішніх медіа-залежностей.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Спливаюче сповіщення (замість alert) -->
+    <div id="toast" class="toast toast-hidden fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl border border-slate-700 text-sm font-medium flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <span id="toastMessage">Готово!</span>
+    </div>
+
+    <script>
+        // --- Допоміжна функція для сповіщень (замість alert) ---
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+            toast.classList.remove('toast-hidden');
+            toast.classList.add('toast-visible');
+            setTimeout(() => {
+                toast.classList.remove('toast-visible');
+                toast.classList.add('toast-hidden');
+            }, 2600);
+        }
+
+        // --- 1. ІНТЕРАКТИВНА АНІМАЦІЯ НА HTML5 CANVAS ---
+        const canvas = document.getElementById('migrationCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Елементи керування
+        const toggleBtn = document.getElementById('toggleBtn');
+        const toggleLabel = document.getElementById('toggleLabel');
+        const toggleIcon = document.getElementById('toggleIcon');
+        const resetBtn = document.getElementById('resetBtn');
+        const speedSlider = document.getElementById('speedSlider');
+        const speedValue = document.getElementById('speedValue');
+        const progressText = document.getElementById('progressText');
+
+        // Стан анімації
+        let isPlaying = true;
+        let progress = 0; // від 0 до 1
+        let speed = 1.0;
+        let waveOffset = 0;
+        let trail = [];
+
+        // Координати маршруту (кубічна крива Безьє)
+        const startCity = { x: 110, y: 310, name: "Рідний дім" };
+        const ctrl1 = { x: 310, y: 120 };
+        const ctrl2 = { x: 580, y: 360 };
+        const endCity = { x: 790, y: 185, name: "Новий дім" };
+
+        // Обчислення точки на кривій Безьє
+        function getBezierPoint(t, p0, p1, p2, p3) {
+            const u = 1 - t;
+            const tt = t * t;
+            const uu = u * u;
+            const uuu = uu * u;
+            const ttt = tt * t;
+            return {
+                x: uuu * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + ttt * p3.x,
+                y: uuu * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + ttt * p3.y
+            };
+        }
+
+        // Обчислення кута дотичної для правильного повороту кораблика
+        function getBezierAngle(t, p0, p1, p2, p3) {
+            const dt = 0.005;
+            const pA = getBezierPoint(Math.max(0, t - dt), p0, p1, p2, p3);
+            const pB = getBezierPoint(Math.min(1, t + dt), p0, p1, p2, p3);
+            return Math.atan2(pB.y - pA.y, pB.x - pA.x);
+        }
+
+        // Малювання стилізованих континентів (островів)
+        function drawLandmasses() {
+            // Лівий берег (Рідний дім)
+            ctx.fillStyle = "#1e3a5f";
+            ctx.beginPath();
+            ctx.moveTo(0, 260);
+            ctx.quadraticCurveTo(130, 240, 185, 340);
+            ctx.quadraticCurveTo(140, 420, 0, 440);
+            ctx.closePath();
+            ctx.fill();
+
+            // Правий берег (Новий дім)
+            ctx.fillStyle = "#1e3a5f";
+            ctx.beginPath();
+            ctx.moveTo(900, 120);
+            ctx.quadraticCurveTo(730, 125, 710, 230);
+            ctx.quadraticCurveTo(780, 290, 900, 260);
+            ctx.closePath();
+            ctx.fill();
+
+            // Проміжний острів миру
+            ctx.fillStyle = "#1a3352";
+            ctx.beginPath();
+            ctx.ellipse(455, 295, 55, 22, -0.1, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // Малювання анімованих морських хвиль
+        function drawWaves() {
+            ctx.save();
+            ctx.strokeStyle = "rgba(56, 189, 248, 0.14)";
+            ctx.lineWidth = 2;
+            for (let row = 0; row < 5; row++) {
+                ctx.beginPath();
+                const baseY = 90 + row * 78;
+                for (let x = 0; x <= canvas.width; x += 20) {
+                    const y = baseY + Math.sin((x + waveOffset + row * 40) * 0.025) * 6;
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        // Малювання зірок на фоні
+        const stars = Array.from({ length: 28 }, () => ({
+            x: Math.random() * 900,
+            y: Math.random() * 200,
+            r: Math.random() * 1.4 + 0.5,
+            a: Math.random() * 0.5 + 0.2
+        }));
+
+        function drawStars() {
+            stars.forEach(s => {
+                ctx.fillStyle = `rgba(255,255,255,${s.a})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+
+        // Малювання паперового кораблика
+        function drawPaperBoat(x, y, angle) {
+            ctx.save();
+            ctx.translate(x, y);
+            // М'яке гойдання на хвилях + легкий нахил по траєкторії
+            const bob = Math.sin(waveOffset * 0.08) * 2.5;
+            ctx.translate(0, bob);
+            ctx.rotate(angle * 0.35);
+
+            // М'яке сяйво навколо фігури
+            const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, 32);
+            glow.addColorStop(0, "rgba(245, 210, 147, 0.45)");
+            glow.addColorStop(1, "rgba(245, 210, 147, 0)");
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(0, 0, 32, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Корпус кораблика
+            ctx.fillStyle = "#FFFFFF";
+            ctx.beginPath();
+            ctx.moveTo(-20, 0);
+            ctx.lineTo(22, 0);
+            ctx.lineTo(12, 12);
+            ctx.lineTo(-14, 12);
+            ctx.closePath();
+            ctx.fill();
+
+            // Тінь на корпусі
+            ctx.fillStyle = "#E2E8F0";
+            ctx.beginPath();
+            ctx.moveTo(-20, 0);
+            ctx.lineTo(2, 0);
+            ctx.lineTo(-4, 12);
+            ctx.lineTo(-14, 12);
+            ctx.closePath();
+            ctx.fill();
+
+            // Вітрило
+            ctx.fillStyle = "#F8FAFC";
+            ctx.beginPath();
+            ctx.moveTo(-10, -1);
+            ctx.lineTo(2, -22);
+            ctx.lineTo(14, -1);
+            ctx.closePath();
+            ctx.fill();
+
+            // Золотий акцент на вітрилі
+            ctx.fillStyle = "#D4A359";
+            ctx.beginPath();
+            ctx.moveTo(2, -22);
+            ctx.lineTo(14, -1);
+            ctx.lineTo(2, -1);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        // Малювання міста-маркера
+        function drawCity(city, color) {
+            // Зовнішнє пульсуюче кільце
+            const pulse = 11 + Math.sin(waveOffset * 0.06) * 3;
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2;
+            ctx.globalAlpha = 0.5;
+            ctx.beginPath();
+            ctx.arc(city.x, city.y, pulse, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+
+            // Центр
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(city.x, city.y, 7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = "#FFFFFF";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Підпис
+            ctx.font = "600 14px Inter, sans-serif";
+            ctx.fillStyle = "#F8FAFC";
+            ctx.textAlign = "center";
+            ctx.fillText(city.name, city.x, city.y + 30);
+        }
+
+        // Основна функція малювання кадру
+        function render() {
+            // Градієнтне небо / море
+            const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            bg.addColorStop(0, "#0b2545");
+            bg.addColorStop(1, "#134e7c");
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            drawStars();
+            drawWaves();
+            drawLandmasses();
+
+            // Пунктирна траєкторія маршруту
+            ctx.save();
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+            ctx.lineWidth = 2.5;
+            ctx.setLineDash([8, 10]);
+            ctx.beginPath();
+            ctx.moveTo(startCity.x, startCity.y);
+            ctx.bezierCurveTo(ctrl1.x, ctrl1.y, ctrl2.x, ctrl2.y, endCity.x, endCity.y);
+            ctx.stroke();
+            ctx.restore();
+
+            // Слід за корабликом
+            if (trail.length > 1) {
+                for (let i = 1; i < trail.length; i++) {
+                    const alpha = (i / trail.length) * 0.75;
+                    ctx.strokeStyle = `rgba(212, 163, 89, ${alpha})`;
+                    ctx.lineWidth = 2 + (i / trail.length) * 3;
+                    ctx.beginPath();
+                    ctx.moveTo(trail[i - 1].x, trail[i - 1].y);
+                    ctx.lineTo(trail[i].x, trail[i].y);
+                    ctx.stroke();
+                }
+            }
+
+            // Міста
+            drawCity(startCity, "#009EDB");
+            drawCity(endCity, "#D4A359");
+
+            // Поточна позиція та кут кораблика
+            const pos = getBezierPoint(progress, startCity, ctrl1, ctrl2, endCity);
+            const angle = getBezierAngle(progress, startCity, ctrl1, ctrl2, endCity);
+            drawPaperBoat(pos.x, pos.y, angle);
+
+            // Оновлення відсотка прогресу
+            progressText.textContent = `${Math.round(progress * 100)}%`;
+
+            // Рух
+            waveOffset += 1.2 * (isPlaying ? speed : 0.3);
+            if (isPlaying) {
+                progress += 0.0022 * speed;
+                trail.push({ x: pos.x, y: pos.y });
+                if (trail.length > 75) trail.shift();
+
+                if (progress >= 1) {
+                    progress = 0;
+                    trail = [];
+                }
+            }
+
+            requestAnimationFrame(render);
+        }
+
+        // Обробники кнопок керування анімацією
+        toggleBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                toggleLabel.textContent = "Пауза";
+                toggleIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+            } else {
+                toggleLabel.textContent = "Старт";
+                toggleIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            progress = 0;
+            trail = [];
+            showToast("Анімацію скинуто на початок маршруту");
+        });
+
+        speedSlider.addEventListener('input', (e) => {
+            speed = parseFloat(e.target.value);
+            speedValue.textContent = `${speed.toFixed(1)}x`;
+        });
+
+        // --- 2. ЗАВАНТАЖЕННЯ SVG-ФАЙЛУ ---
+        document.getElementById('downloadSvgBtn').addEventListener('click', () => {
+            const svgEl = document.getElementById('migrationSvg');
+            const serializer = new XMLSerializer();
+            let source = serializer.serializeToString(svgEl);
+
+            // Додаємо декларацію XML для коректного відкриття у всіх редакторах
+            if (!source.match(/^<\?xml/)) {
+                source = '<?xml version="1.0" encoding="UTF-8"?>\n' + source;
+            }
+
+            const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'migration_illustration.svg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast("Файл migration_illustration.svg завантажено!");
+        });
+
+        // --- 3. КОПІЮВАННЯ КОДУ АНІМАЦІЇ ---
+        document.getElementById('copyCodeBtn').addEventListener('click', () => {
+            const codeText = document.getElementById('animationCodeSnippet').innerText;
+            const tempArea = document.createElement('textarea');
+            tempArea.value = codeText;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand('copy');
+                showToast("Код анімації скопійовано до буфера обміну!");
+            } catch (err) {
+                showToast("Не вдалося скопіювати код.");
+            }
+            document.body.removeChild(tempArea);
+        });
+
+        // Запуск анімації після завантаження сторінки
+        window.onload = function () {
+            render();
+        };
+    </script>
+</body>
+</html>
